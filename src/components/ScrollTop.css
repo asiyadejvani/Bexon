@@ -1,0 +1,83 @@
+.scroll-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 8px 25px rgba(12, 30, 33, 0.18);
+  cursor: pointer;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+}
+
+.scroll-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.scroll-top circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.scroll-top .track {
+  stroke: var(--bg);
+}
+
+.scroll-top .bar {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.st-arrow,
+.st-percent {
+  position: absolute;
+  color: var(--dark);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.st-arrow {
+  font-size: 20px;
+  display: grid;
+}
+
+.st-percent {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* hover par arrow ki jagah percentage */
+.scroll-top:hover .st-arrow {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.scroll-top:hover .st-percent {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 575px) {
+  .scroll-top {
+    right: 15px;
+    bottom: 15px;
+  }
+}

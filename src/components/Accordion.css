@@ -1,0 +1,91 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.acc-item {
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.acc-item.active {
+  background: var(--bg);
+  border-color: var(--bg);
+}
+
+.acc-head {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark);
+  text-align: left;
+}
+
+.acc-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* height animation ka aasaan tareeqa: grid rows 0fr -> 1fr */
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.acc-item.active .acc-body {
+  grid-template-rows: 1fr;
+}
+
+.acc-body > div {
+  overflow: hidden;
+}
+
+.acc-body p {
+  padding: 0 26px 24px;
+}
+
+/* dark version */
+.accordion.dark .acc-item {
+  background: transparent;
+  border-color: var(--border-dark);
+}
+
+.accordion.dark .acc-item.active {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.accordion.dark .acc-head {
+  color: var(--white);
+}
+
+.accordion.dark .acc-body p {
+  color: var(--grey);
+}
+
+@media (max-width: 575px) {
+  .acc-head {
+    font-size: 16px;
+    padding: 18px;
+  }
+  .acc-body p {
+    padding: 0 18px 18px;
+  }
+}

@@ -1,0 +1,149 @@
+.header {
+  position: relative;
+  z-index: 100;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 110px;
+  padding: 0 30px;
+}
+
+.logo img {
+  height: 46px;
+  width: auto;
+}
+
+/* ---- Menu ---- */
+.nav {
+  display: flex;
+  gap: 50px;
+}
+
+.nav a {
+  color: var(--white);
+  font-weight: 500;
+  font-size: 18px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s;
+}
+
+.nav a:hover {
+  color: var(--primary);
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.nav-top {
+  display: none;
+}
+
+.close-btn,
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ================= Mobile / Tablet ================= */
+@media (max-width: 1199px) {
+  .nav {
+    gap: 30px;
+  }
+  .nav a {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 991px) {
+  .header-inner {
+    height: 90px;
+    padding: 0 20px;
+  }
+
+  .menu-btn,
+  .close-btn {
+    display: block;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    max-width: 85vw;
+    height: 100vh;
+    background: var(--dark);
+    flex-direction: column;
+    gap: 0;
+    padding: 25px;
+    transition: right 0.4s ease;
+    z-index: 200;
+    overflow-y: auto;
+  }
+
+  .nav-open {
+    right: 0;
+  }
+
+  .nav-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .nav-top img {
+    height: 36px;
+  }
+
+  .nav a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .nav a::after {
+    display: none;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 150;
+  }
+}
+
+@media (max-width: 575px) {
+  .header-btn {
+    display: none;
+  }
+  .logo img {
+    height: 36px;
+  }
+}
